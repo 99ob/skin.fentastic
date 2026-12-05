@@ -85,14 +85,6 @@
                 <visible>Control.HasFocus($PARAM[list_id]664) + String.IsEqual(Window(Home).Property(fentastic.diag.v7.last_list),$PARAM[list_id])</visible>
             </control>
 
-            <control type="label">
-                <width max="710">auto</width>
-                <height>38</height>
-                <font>font12</font>
-                <textcolor>FFFF4444</textcolor>
-                <label>CHARCOAL RATINGS UNAVAILABLE</label>
-                <visible>Control.HasFocus($PARAM[list_id]664) + !Skin.HasSetting(Disable.RatingsINF) + !String.IsEmpty(Skin.String(mdblist_api_key)) + String.IsEmpty(Window(Home).Property(fentastic.imdbRating))</visible>
-            </control>
             <control type="grouplist">
                 <orientation>horizontal</orientation>
                 <aligny>center</aligny>
@@ -2952,6 +2944,26 @@
 		</definition>
 	</include>
     <!-- Charcoal belongs to one generated widget. No dynamic source switch. -->
+    <include name="FentasticCharcoalRating">
+        <param name="rating"/><param name="image"/><param name="setting"/>
+        <param name="width">60</param><param name="image_height">36</param>
+        <definition>
+            <control type="grouplist">
+                <width>$PARAM[width]</width><orientation>vertical</orientation>
+                <itemgap>5</itemgap><align>center</align>
+                <visible>!String.IsEmpty(Window(Home).Property(fentastic.$PARAM[rating])) + !Skin.HasSetting($PARAM[setting])</visible>
+                <control type="image">
+                    <width>$PARAM[width]</width><height>$PARAM[image_height]</height><aspectratio>keep</aspectratio>
+                    <texture>$INFO[Window(Home).Property(fentastic.$PARAM[image])]</texture>
+                </control>
+                <control type="label">
+                    <width max="$PARAM[width]">auto</width><height>42</height>
+                    <align>center</align><textcolor>unfocused_text</textcolor>
+                    <label>$INFO[Window(Home).Property(fentastic.$PARAM[rating])]</label>
+                </control>
+            </control>
+        </definition>
+    </include>
     <include name="FentasticCharcoalLivePanel">
         <!--FENTASTIC_ALL_GENERATED_CHARCOAL_V1: generated widget owner is exclusive; legacy groups retained but hidden--><param name="widget_id">0</param>
         <param name="header_id">0</param>
@@ -2994,90 +3006,30 @@
                         <orientation>horizontal</orientation><aligny>center</aligny>
                         <itemgap>7</itemgap><height>90</height>
                         <visible>!Skin.HasSetting(Disable.RatingsINF) + !String.IsEmpty(Skin.String(mdblist_api_key))</visible>
-                        <control type="grouplist">
-                            <width>60</width><orientation>vertical</orientation>
-                            <itemgap>5</itemgap><align>center</align>
-                            <visible>!String.IsEmpty(Window(Home).Property(fentastic.metascore)) + !Skin.HasSetting(Disable.MetacriticRating)</visible>
-                            <control type="image">
-                                <width>60</width><height>36</height><aspectratio>keep</aspectratio>
-                                <texture>$INFO[Window(Home).Property(fentastic.metascoreImage)]</texture>
-                            </control>
-                            <control type="label">
-                                <width max="60">auto</width><height>42</height>
-                                <align>center</align><textcolor>unfocused_text</textcolor>
-                                <label>$INFO[Window(Home).Property(fentastic.metascore)]</label>
-                            </control>
-                        </control>
-                        <control type="grouplist">
-                            <width>60</width><orientation>vertical</orientation>
-                            <itemgap>5</itemgap><align>center</align>
-                            <visible>!String.IsEmpty(Window(Home).Property(fentastic.tomatoMeter)) + !Skin.HasSetting(Disable.RTCRating)</visible>
-                            <control type="image">
-                                <width>60</width><height>36</height><aspectratio>keep</aspectratio>
-                                <texture>$INFO[Window(Home).Property(fentastic.tomatoImage)]</texture>
-                            </control>
-                            <control type="label">
-                                <width max="60">auto</width><height>42</height>
-                                <align>center</align><textcolor>unfocused_text</textcolor>
-                                <label>$INFO[Window(Home).Property(fentastic.tomatoMeter)]</label>
-                            </control>
-                        </control>
-                        <control type="grouplist">
-                            <width>60</width><orientation>vertical</orientation>
-                            <itemgap>5</itemgap><align>center</align>
-                            <visible>!String.IsEmpty(Window(Home).Property(fentastic.tomatoUserMeter)) + !Skin.HasSetting(Disable.RTARating)</visible>
-                            <control type="image">
-                                <width>60</width><height>36</height><aspectratio>keep</aspectratio>
-                                <texture>$INFO[Window(Home).Property(fentastic.tomatoUserImage)]</texture>
-                            </control>
-                            <control type="label">
-                                <width max="60">auto</width><height>42</height>
-                                <align>center</align><textcolor>unfocused_text</textcolor>
-                                <label>$INFO[Window(Home).Property(fentastic.tomatoUserMeter)]</label>
-                            </control>
-                        </control>
-                        <control type="grouplist">
-                            <width>60</width><orientation>vertical</orientation>
-                            <itemgap>5</itemgap><align>center</align>
-                            <visible>!String.IsEmpty(Window(Home).Property(fentastic.imdbRating)) + !Skin.HasSetting(Disable.IMDbRating)</visible>
-                            <control type="image">
-                                <width>60</width><height>36</height><aspectratio>keep</aspectratio>
-                                <texture>$INFO[Window(Home).Property(fentastic.imdbImage)]</texture>
-                            </control>
-                            <control type="label">
-                                <width max="60">auto</width><height>42</height>
-                                <align>center</align><textcolor>unfocused_text</textcolor>
-                                <label>$INFO[Window(Home).Property(fentastic.imdbRating)]</label>
-                            </control>
-                        </control>
-                        <control type="grouplist">
-                            <width>77</width><orientation>vertical</orientation>
-                            <itemgap>5</itemgap><align>center</align>
-                            <visible>!String.IsEmpty(Window(Home).Property(fentastic.popularRating)) + !Skin.HasSetting(Disable.IMDbPopularRating)</visible>
-                            <control type="image">
-                                <width>77</width><height>36</height><aspectratio>keep</aspectratio>
-                                <texture>$INFO[Window(Home).Property(fentastic.popularImage)]</texture>
-                            </control>
-                            <control type="label">
-                                <width max="77">auto</width><height>42</height>
-                                <align>center</align><textcolor>unfocused_text</textcolor>
-                                <label>$INFO[Window(Home).Property(fentastic.popularRating)]</label>
-                            </control>
-                        </control>
-                        <control type="grouplist">
-                            <width>65</width><orientation>vertical</orientation>
-                            <itemgap>5</itemgap><align>center</align>
-                            <visible>!String.IsEmpty(Window(Home).Property(fentastic.tmdbRating)) + !Skin.HasSetting(Disable.TMDbRating)</visible>
-                            <control type="image">
-                                <width>65</width><height>33</height><aspectratio>keep</aspectratio>
-                                <texture>$INFO[Window(Home).Property(fentastic.tmdbImage)]</texture>
-                            </control>
-                            <control type="label">
-                                <width max="65">auto</width><height>42</height>
-                                <align>center</align><textcolor>unfocused_text</textcolor>
-                                <label>$INFO[Window(Home).Property(fentastic.tmdbRating)]</label>
-                            </control>
-                        </control>
+                        <include content="FentasticCharcoalRating">
+                            <param name="rating" value="metascore"/><param name="image" value="metascoreImage"/>
+                            <param name="setting" value="Disable.MetacriticRating"/><param name="width" value="60"/><param name="image_height" value="36"/>
+                        </include>
+                        <include content="FentasticCharcoalRating">
+                            <param name="rating" value="tomatoMeter"/><param name="image" value="tomatoImage"/>
+                            <param name="setting" value="Disable.RTCRating"/><param name="width" value="60"/><param name="image_height" value="36"/>
+                        </include>
+                        <include content="FentasticCharcoalRating">
+                            <param name="rating" value="tomatoUserMeter"/><param name="image" value="tomatoUserImage"/>
+                            <param name="setting" value="Disable.RTARating"/><param name="width" value="60"/><param name="image_height" value="36"/>
+                        </include>
+                        <include content="FentasticCharcoalRating">
+                            <param name="rating" value="imdbRating"/><param name="image" value="imdbImage"/>
+                            <param name="setting" value="Disable.IMDbRating"/><param name="width" value="60"/><param name="image_height" value="36"/>
+                        </include>
+                        <include content="FentasticCharcoalRating">
+                            <param name="rating" value="popularRating"/><param name="image" value="popularImage"/>
+                            <param name="setting" value="Disable.IMDbPopularRating"/><param name="width" value="77"/><param name="image_height" value="36"/>
+                        </include>
+                        <include content="FentasticCharcoalRating">
+                            <param name="rating" value="tmdbRating"/><param name="image" value="tmdbImage"/>
+                            <param name="setting" value="Disable.TMDbRating"/><param name="width" value="65"/><param name="image_height" value="33"/>
+                        </include>
                     </control>
                     <control type="textbox">
                         <height max="460">auto</height><bottom>70</bottom>
@@ -3085,18 +3037,6 @@
                         <textcolor>unfocused_text</textcolor>
                         <autoscroll delay="7000" time="2000" repeat="7000">Skin.HasSetting(autoscroll)</autoscroll>
                     </control>
-                </control>
-                <control type="label">
-                    <left>30</left><top>178</top><width>440</width><height>32</height>
-                    <font>font12</font><textcolor>FFFF4444</textcolor>
-                    <label>CHARCOAL SOURCE ERROR: widget $PARAM[widget_id] has no selected item.</label>
-                    <visible>String.IsEmpty(Container($PARAM[widget_id]).ListItem.Label)</visible>
-                </control>
-                <control type="label">
-                    <left>30</left><top>610</top><width>440</width><height>28</height>
-                    <font>font12</font><textcolor>FFFF4444</textcolor>
-                    <label>CHARCOAL PLOT ERROR: widget $PARAM[widget_id] has no plot.</label>
-                    <visible>!String.IsEmpty(Container($PARAM[widget_id]).ListItem.Label) + String.IsEmpty(Container($PARAM[widget_id]).ListItem.Plot)</visible>
                 </control>
 
                 </control>
