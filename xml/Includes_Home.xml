@@ -43,7 +43,8 @@
                 <texturenofocus/>
                 <visible>$PARAM[enabled]</visible>
                 <onleft>9000</onleft>
-                <onback>9000</onback>
+                <onback condition="!String.IsEqual(Window(Home).Property(fentastic.charcoal.presentation),yes)">SetFocus(9000)</onback>
+                <onback condition="String.IsEqual(Window(Home).Property(fentastic.charcoal.presentation),yes)">ClearProperty(fentastic.charcoal.presentation,Home)</onback>
                 <onup>$PARAM[previous_widget_id]</onup>
                 <ondown>$PARAM[list_id]</ondown>
                 <!-- Enter toggles widget opacity independently of metadata ownership. -->
