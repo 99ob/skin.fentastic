@@ -70,9 +70,6 @@
 		<value condition="!String.IsEmpty(Listitem.Art(poster))">$INFO[Listitem.Art(poster)]</value>
 		<value>$INFO[ListItem.Icon]</value>
 	</variable>
-	<variable name="FanartThumbVar">
-		<value condition="!String.IsEmpty(Listitem.Art(poster))">$INFO[Listitem.Art(thumb)]</value>
-	</variable>
 	<variable name="PosterThumbVar">
 		<value condition="!String.IsEmpty(Listitem.Art(poster))">$INFO[Listitem.Art(poster)]</value>
 		<value condition="!String.IsEmpty(Listitem.Art(thumb))">$INFO[Listitem.Art(poster)]</value>
@@ -172,10 +169,6 @@
 		<value condition="MusicPlayer.IsMultiDisc + Window.IsActive(visualisation)">$INFO[MusicPlayer.DiscNumber, - [$LOCALIZE[427] ,] ]$INFO[MusicPlayer.DiscTitle]</value>
 		<value condition="MusicPlayer.IsMultiDisc">$INFO[MusicPlayer.DiscNumber]$INFO[MusicPlayer.DiscTitle, - ]</value>
 	</variable>
-	<variable name="WidgetGenreIconVar">
-		<value condition="System.AddonIsEnabled(resource.images.moviegenreicons.transparent)">$INFO[ListItem.Label,resource://resource.images.moviegenreicons.transparent/,.png]</value>
-		<value>DefaultGenre.png</value>
-	</variable>
 	<variable name="WidgetStudioIconVar">
 		<value condition="System.AddonIsEnabled(resource.images.studios.white)">$INFO[ListItem.Label,resource://resource.images.studios.white/,.png]</value>
 		<value>DefaultStudios.png</value>
@@ -196,51 +189,12 @@
 		<value condition="Skin.HasSetting(show_profileavatar)">$LOCALIZE[31166]</value>
 		<value>$LOCALIZE[16018]</value>
 	</variable>
-	<variable name="AlbumOnClickActionLabel2Var">
-		<value condition="Skin.HasSetting(album_onclick_browse)">$LOCALIZE[37015]</value>
-		<value condition="Skin.HasSetting(album_onclick_play)">$LOCALIZE[208]</value>
-		<value condition="Skin.HasSetting(album_onclick_playnext)">$LOCALIZE[10008]</value>
-		<value condition="Skin.HasSetting(album_onclick_queue)">$LOCALIZE[13347]</value>
-		<value>$LOCALIZE[37015]</value>
-	</variable>
 	<variable name="AlbumOnClickActionVar">
 		<value condition="Skin.HasSetting(album_onclick_browse)">ActivateWindow(music,musicdb://albums/$INFO[ListItem.DBID]/,return)</value>
 		<value condition="Skin.HasSetting(album_onclick_play)">PlayMedia(musicdb://albums/$INFO[ListItem.DBID]/)</value>
 		<value condition="Skin.HasSetting(album_onclick_playnext)">QueueMedia(musicdb://albums/$INFO[ListItem.DBID]/,playnext)</value>
 		<value condition="Skin.HasSetting(album_onclick_queue)">QueueMedia(musicdb://albums/$INFO[ListItem.DBID]/)</value>
 		<value>ActivateWindow(music,musicdb://albums/$INFO[ListItem.DBID]/,return)</value>
-	</variable>
-	<variable name="TVShowOnClickActionLabel2Var">
-		<value condition="Skin.HasSetting(tvshow_onclick_browse)">$LOCALIZE[37015]</value>
-		<value condition="Skin.HasSetting(tvshow_onclick_continuewatching)">$LOCALIZE[13362]</value>
-		<value condition="Skin.HasSetting(tvshow_onclick_playfrombeginning)">$LOCALIZE[12021]</value>
-		<value condition="Skin.HasSetting(tvshow_onclick_playnext)">$LOCALIZE[10008]</value>
-		<value condition="Skin.HasSetting(tvshow_onclick_queue)">$LOCALIZE[13347]</value>
-		<value>$LOCALIZE[37015]</value>
-	</variable>
-	<variable name="TVShowOnClickActionVar">
-		<value condition="Skin.HasSetting(tvshow_onclick_browse)">ActivateWindow(videos,videodb://tvshows/titles/$INFO[ListItem.DBID]/,return)</value>
-		<value condition="Skin.HasSetting(tvshow_onclick_continuewatching)">PlayMedia(videodb://tvshows/titles/$INFO[ListItem.DBID]/,resume)</value>
-		<value condition="Skin.HasSetting(tvshow_onclick_playfrombeginning)">PlayMedia(videodb://tvshows/titles/$INFO[ListItem.DBID]/,noresume)</value>
-		<value condition="Skin.HasSetting(tvshow_onclick_playnext)">QueueMedia(videodb://tvshows/titles/$INFO[ListItem.DBID]/,playnext)</value>
-		<value condition="Skin.HasSetting(tvshow_onclick_queue)">QueueMedia(videodb://tvshows/titles/$INFO[ListItem.DBID]/)</value>
-		<value>ActivateWindow(videos,videodb://tvshows/titles/$INFO[ListItem.DBID]/,return)</value>
-	</variable>
-	<variable name="MovieSetOnClickActionLabel2Var">
-		<value condition="Skin.HasSetting(movieset_onclick_browse)">$LOCALIZE[37015]</value>
-		<value condition="Skin.HasSetting(movieset_onclick_continuewatching)">$LOCALIZE[13362]</value>
-		<value condition="Skin.HasSetting(movieset_onclick_playfrombeginning)">$LOCALIZE[12021]</value>
-		<value condition="Skin.HasSetting(movieset_onclick_playnext)">$LOCALIZE[10008]</value>
-		<value condition="Skin.HasSetting(movieset_onclick_queue)">$LOCALIZE[13347]</value>
-		<value>$LOCALIZE[37015]</value>
-	</variable>
-	<variable name="MovieSetOnClickActionVar">
-		<value condition="Skin.HasSetting(movieset_onclick_browse)">ActivateWindow(videos,videodb://movies/sets/$INFO[ListItem.DBID]/,return)</value>
-		<value condition="Skin.HasSetting(movieset_onclick_continuewatching)">PlayMedia(videodb://movies/sets/$INFO[ListItem.DBID]/,resume)</value>
-		<value condition="Skin.HasSetting(movieset_onclick_playfrombeginning)">PlayMedia(videodb://movies/sets/$INFO[ListItem.DBID]/,noresume)</value>
-		<value condition="Skin.HasSetting(movieset_onclick_playnext)">QueueMedia(videodb://movies/sets/$INFO[ListItem.DBID]/,playnext)</value>
-		<value condition="Skin.HasSetting(movieset_onclick_queue)">QueueMedia(videodb://movies/sets/$INFO[ListItem.DBID]/)</value>
-		<value>ActivateWindow(videos,videodb://movies/sets/$INFO[ListItem.DBID]/,return)</value>
 	</variable>
 	<variable name="AddonLifecycleType">
 		<value condition="String.IsEqual(ListItem.AddonLifecycleType,$LOCALIZE[24170])">[COLOR button_focus]$LOCALIZE[24170][/COLOR][CR]$INFO[ListItem.AddonLifecycleDesc]</value> <!-- Deprecated -->
@@ -498,11 +452,6 @@
         <value condition="Window.IsActive(Home) + String.IsEqual(System.CurrentControlId,25012664) + !String.IsEqual(Window(Home).Property(fentastic.diag.v7.last_list),25012) + !String.IsEmpty(Container(25011).ListItem.Art(fanart))">$INFO[Container(25011).ListItem.Art(fanart)]</value>
         <!-- FENTASTIC_CHARCOAL_HEADER_FANART_PRIORITY_V1_END -->
 <!-- FENTASTIC_CHARCOAL_ALL_HEADERS_ROUTING_V1: evaluate one generated fanart variable per section -->
-<value condition="Window.IsActive(Home) + String.StartsWith(System.CurrentControlId,19) + String.EndsWith(System.CurrentControlId,664)">$VAR[FentasticCharcoalFanartMovieWidgets]</value>
-<value condition="Window.IsActive(Home) + String.StartsWith(System.CurrentControlId,22) + String.EndsWith(System.CurrentControlId,664)">$VAR[FentasticCharcoalFanartTVShowWidgets]</value>
-<value condition="Window.IsActive(Home) + String.StartsWith(System.CurrentControlId,23) + String.EndsWith(System.CurrentControlId,664)">$VAR[FentasticCharcoalFanartCustom1Widgets]</value>
-<value condition="Window.IsActive(Home) + String.StartsWith(System.CurrentControlId,24) + String.EndsWith(System.CurrentControlId,664)">$VAR[FentasticCharcoalFanartCustom2Widgets]</value>
-<value condition="Window.IsActive(Home) + String.StartsWith(System.CurrentControlId,25) + String.EndsWith(System.CurrentControlId,664)">$VAR[FentasticCharcoalFanartCustom3Widgets]</value>
 		<!-- FENTASTIC_CUSTOM_DIRECTIONAL_ALL_V1_FANART_BEGIN -->
         <value condition="String.IsEqual(System.CurrentControlId,23012664) + String.IsEqual(Window(Home).Property(fentastic.diag.v7.last_list),23012)">$INFO[Container(23012).ListItem.Art(fanart)]</value>
         <value condition="String.IsEqual(System.CurrentControlId,23012664) + !String.IsEqual(Window(Home).Property(fentastic.diag.v7.last_list),23012)">$INFO[Container(23011).ListItem.Art(fanart)]</value>
@@ -546,8 +495,6 @@
         <!-- CHARCOAL_LIVE_FANART_MAP_END -->
 <!-- FENTASTIC_CUSTOM_CHARCOAL_FANART_TEST_V1_BEGIN -->
         <!-- Explicit custom-header fanart, matching movie/TV direction-aware behavior. -->
-        <value condition="String.IsEqual(System.CurrentControlId,23012664) + String.IsEqual(Window(Home).Property(fentastic.diag.v7.last_list),23012)">$INFO[Container(23012).ListItem.Art(fanart)]</value>
-        <value condition="String.IsEqual(System.CurrentControlId,23012664) + !String.IsEqual(Window(Home).Property(fentastic.diag.v7.last_list),23012)">$INFO[Container(23011).ListItem.Art(fanart)]</value>
         <!-- FENTASTIC_CUSTOM_CHARCOAL_FANART_TEST_V1_END -->
                 <value condition="!String.IsEmpty(Container.ListItem.Art(fanart))">$INFO[Container.ListItem.Art(fanart)]</value>
 		<value condition="!String.IsEmpty(Container.ListItem.Property(FanartCode))">$INFO[Skin.String(WeatherFanart.path)]$INFO[Container.ListItem.Property(FanartCode)]$INFO[Skin.String(WeatherFanart.ext)]</value>
@@ -780,10 +727,6 @@
 		<value condition="!String.IsEmpty(Listitem.EpgEventIcon)">$INFO[ListItem.EpgEventIcon]</value>
 		<value>$INFO[ListItem.Icon]</value>
 	</variable>
-	<variable name="ActiveVideoPlayerSubtitleLanguage">
-		<value condition="VideoPlayer.SubtitlesEnabled">[B]$INFO[VideoPlayer.SubtitlesLanguage][/B]</value>
-		<value>[B]$LOCALIZE[1223][/B]</value>
-	</variable>
 
 	<!-- MY VARIABLES -->
 
@@ -846,12 +789,6 @@
 		<value>Skin.SetString(current_search_provider,0)</value>
 	</variable>
 
-	<variable name="TRAKTButtonActionsVar">
-    <value condition="System.AddonIsEnabled(plugin.video.fen) + String.IsEqual(Skin.String(current_search_provider),0)">ActivateWindow(10025,plugin://plugin.video.fen/?&amp;mode=navigator.trakt_lists,return)</value>
-    <value condition="System.AddonIsEnabled(plugin.video.fenlight) + String.IsEqual(Skin.String(current_search_provider),1)">ActivateWindow(10025,plugin://plugin.video.fenlight/?&amp;mode=navigator.my_content&amp;name=My%20Lists,return)</value>
-    <value condition="System.AddonIsEnabled(plugin.video.umbrella) + String.IsEqual(Skin.String(current_search_provider),2)">ActivateWindow(10025,plugin://plugin.video.umbrella/?action=trakt_Navigator,return)</value>
-    <value condition="System.AddonIsEnabled(plugin.video.pov) + String.IsEqual(Skin.String(current_search_provider),3)">ActivateWindow(10025,plugin://plugin.video.pov/?mode=navigator.my_content&amp;name=32454,return)</value>
-	</variable>
 
 	<variable name="KeywordMoviesLabelVar">
     <value condition="String.IsEqual(Skin.String(current_search_provider),0) | String.IsEqual(Skin.String(current_search_provider),3)">IMDb Keywords (Movies)</value>
@@ -877,31 +814,21 @@
 	<variable name="SearchProviderCollectionsVar">
 		<value condition="!String.IsEmpty(Skin.String(SearchInput)) + [String.IsEqual(Skin.String(current_search_provider),0)]">plugin://plugin.video.fen/?mode=build_movie_list&amp;action=tmdb_movies_search_sets&amp;query=$INFO[Skin.String(SearchInputEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
     <value condition="!String.IsEmpty(Skin.String(SearchInput)) + [String.IsEqual(Skin.String(current_search_provider),3)]">plugin://plugin.video.pov/?mode=build_movie_list&amp;action=tmdb_movies_search_collections&amp;query=$INFO[Skin.String(SearchInputEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
-    <value condition="!String.IsEmpty(Skin.String(SearchInput)) + String.IsEqual(Skin.String(current_search_provider),0)">plugin://plugin.video.fen/?mode=build_movie_list&amp;action=tmdb_movies_search_sets&amp;query=$INFO[Skin.String(SearchInputEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
 	</variable>
 	<variable name="SearchProviderPeopleVar">
 		<value condition="!String.IsEmpty(Skin.String(SearchInput)) + [String.IsEqual(Skin.String(current_search_provider),0)]">plugin://plugin.video.fen/?mode=person_direct.search&amp;query=$INFO[Skin.String(SearchInputEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
     <value condition="!String.IsEmpty(Skin.String(SearchInput)) + [String.IsEqual(Skin.String(current_search_provider),1)]">plugin://plugin.video.fenlight/?mode=person_direct.search&amp;key_id=$INFO[Skin.String(SearchInputEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
     <value condition="!String.IsEmpty(Skin.String(SearchInput)) + [String.IsEqual(Skin.String(current_search_provider),3)]">plugin://plugin.video.pov/?mode=person_search&amp;query=$INFO[Skin.String(SearchInputEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
-    <value condition="!String.IsEmpty(Skin.String(SearchInput)) + String.IsEqual(Skin.String(current_search_provider),0)">plugin://plugin.video.fen/?mode=person_direct.search&amp;query=$INFO[Skin.String(SearchInputEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
 	</variable>
 	<variable name="SearchProviderKeywordMoviesVar">
 		<value condition="!String.IsEmpty(Skin.String(SearchInput)) + [String.IsEqual(Skin.String(current_search_provider),0)]">plugin://plugin.video.fen/?mode=build_movie_list&amp;action=imdb_keywords_list_contents&amp;list_id=$INFO[Skin.String(SearchInputEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
     <value condition="!String.IsEmpty(Skin.String(SearchInput)) + [String.IsEqual(Skin.String(current_search_provider),1)]">plugin://plugin.video.fenlight/?mode=build_movie_list&amp;action=tmdb_movie_keyword_results_direct&amp;key_id=$INFO[Skin.String(SearchInputEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
     <value condition="!String.IsEmpty(Skin.String(SearchInput)) + [String.IsEqual(Skin.String(current_search_provider),3)]">plugin://plugin.video.pov/?mode=imdb_build_keyword_results&amp;media_type=movie&amp;query=$INFO[Skin.String(SearchInputEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
-    <value condition="!String.IsEmpty(Skin.String(SearchInput)) + String.IsEqual(Skin.String(current_search_provider),0)">plugin://plugin.video.fen/?mode=build_movie_list&amp;action=imdb_keywords_list_contents&amp;list_id=$INFO[Skin.String(SearchInputEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
 	</variable>
 	<variable name="SearchProviderKeywordTVShowsVar">
 		<value condition="!String.IsEmpty(Skin.String(SearchInput)) + [String.IsEqual(Skin.String(current_search_provider),0)]">plugin://plugin.video.fen/?mode=build_tvshow_list&amp;action=imdb_keywords_list_contents&amp;list_id=$INFO[Skin.String(SearchInputEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
     <value condition="!String.IsEmpty(Skin.String(SearchInput)) + [String.IsEqual(Skin.String(current_search_provider),1)]">plugin://plugin.video.fenlight/?mode=build_tvshow_list&amp;action=tmdb_tv_keyword_results_direct&amp;key_id=$INFO[Skin.String(SearchInputEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
     <value condition="!String.IsEmpty(Skin.String(SearchInput)) + [String.IsEqual(Skin.String(current_search_provider),3)]">plugin://plugin.video.pov/?mode=imdb_build_keyword_results&amp;media_type=tvshow&amp;query=$INFO[Skin.String(SearchInputEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
-    <value condition="!String.IsEmpty(Skin.String(SearchInput)) + String.IsEqual(Skin.String(current_search_provider),0)">plugin://plugin.video.fen/?mode=build_tvshow_list&amp;action=imdb_keywords_list_contents&amp;list_id=$INFO[Skin.String(SearchInputEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
-	</variable>
-	<variable name="SearchProviderTRAKTListsVar">
-		<value condition="!String.IsEmpty(Skin.String(SearchInput)) + [String.IsEqual(Skin.String(current_search_provider),0)]">plugin://plugin.video.fen/?mode=trakt.list.search_trakt_lists&amp;query=$INFO[Skin.String(SearchInputTraktEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
-    <value condition="!String.IsEmpty(Skin.String(SearchInput)) + [String.IsEqual(Skin.String(current_search_provider),1)]">plugin://plugin.video.fenlight/?mode=trakt.list.search_trakt_lists&amp;query=$INFO[Skin.String(SearchInputTraktEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
-    <value condition="!String.IsEmpty(Skin.String(SearchInput)) + [String.IsEqual(Skin.String(current_search_provider),3)]">plugin://plugin.video.pov/?mode=build_trakt_list.search_trakt_lists&amp;search_title=$INFO[Skin.String(SearchInputTraktEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
-    <value condition="!String.IsEmpty(Skin.String(SearchInput)) + String.IsEqual(Skin.String(current_search_provider),0)">plugin://plugin.video.fen/?mode=trakt.list.search_trakt_lists&amp;query=$INFO[Skin.String(SearchInputTraktEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
 	</variable>
 
     <variable name="FentasticSafeUmbrellaActorMoviesVar">
@@ -909,21 +836,6 @@
     </variable>
     <variable name="FentasticSafeUmbrellaActorTVVar">
         <value condition="!String.IsEmpty(Skin.String(SearchInput)) + String.IsEqual(Skin.String(current_search_provider),2)">plugin://plugin.video.umbrella/?action=actorSearchTV&amp;name=$INFO[Skin.String(SearchInputEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
-    </variable>
-    <variable name="FentasticSafeUmbrellaTraktMoviesVar">
-        <value condition="!String.IsEmpty(Skin.String(SearchInput)) + String.IsEqual(Skin.String(current_search_provider),2)">plugin://plugin.video.umbrella/?action=trakt_search_lists&amp;media_type=movies&amp;name=$INFO[Skin.String(SearchInputTraktEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
-    </variable>
-    <variable name="FentasticSafeUmbrellaTraktTVVar">
-        <value condition="!String.IsEmpty(Skin.String(SearchInput)) + String.IsEqual(Skin.String(current_search_provider),2)">plugin://plugin.video.umbrella/?action=trakt_search_lists&amp;media_type=tvshows&amp;name=$INFO[Skin.String(SearchInputTraktEncoded)]&amp;fentastic_rev=$INFO[Window(Home).Property(fentastic.search.results_revision)]</value>
-    </variable>
-    <variable name="FentasticSafeTraktChild27017Var">
-        <value condition="!String.IsEmpty(Skin.String(SearchInput)) + [String.IsEqual(Skin.String(current_search_provider),0) | String.IsEqual(Skin.String(current_search_provider),1) | String.IsEqual(Skin.String(current_search_provider),3)] + !String.IsEmpty(Window(1121).Property(fentastic.27017.path))">$INFO[Window(1121).Property(fentastic.27017.path)]</value>
-    </variable>
-    <variable name="FentasticSafeTraktChild27018Var">
-        <value condition="!String.IsEmpty(Skin.String(SearchInput)) + String.IsEqual(Skin.String(current_search_provider),2) + !String.IsEmpty(Window(1121).Property(fentastic.27018.path))">$INFO[Window(1121).Property(fentastic.27018.path)]</value>
-    </variable>
-    <variable name="FentasticSafeTraktChild27019Var">
-        <value condition="!String.IsEmpty(Skin.String(SearchInput)) + String.IsEqual(Skin.String(current_search_provider),2) + !String.IsEmpty(Window(1121).Property(fentastic.27019.path))">$INFO[Window(1121).Property(fentastic.27019.path)]</value>
     </variable>
 
 	<!-- RATINGS INFOPANEL VARIABLES -->

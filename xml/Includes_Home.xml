@@ -36,7 +36,6 @@
             </control>
             <control type="button" id="$PARAM[list_id]664">
 
-                <onfocus>SetProperty(fentastic.diag.v7.header_event,$PARAM[list_id]664,Home)</onfocus>
                 <left>0</left>
                 <top>0</top>
                 <width>290</width>
@@ -58,13 +57,10 @@
                 <onfocus condition="!String.IsEqual(Window(Home).Property(fentastic.diag.v7.last_list),$PARAM[list_id])">SetProperty(fentastic.charcoal.widget_id,$PARAM[previous_widget_id],Home)</onfocus>
                 <onfocus>SetProperty(fentastic.charcoal.active,yes,Home)</onfocus>
 
-                <onfocus condition="String.IsEqual($PARAM[list_id],19012)">SetProperty(fentastic.charcoal.trace.header_entered,19012664,Home)</onfocus>
                 <onunfocus>ClearProperty(fentastic.charcoal.active,Home)</onunfocus>
             </control>
         </definition>
     </include>
-
-
 
 <!-- Header-only title and rating icons; the regular widget header remains unchanged. -->
     <include name="FentasticCharcoalHeaderDirectScores">
@@ -88,16 +84,6 @@
                 <scroll>true</scroll>
                 <visible>Control.HasFocus($PARAM[list_id]664) + String.IsEqual(Window(Home).Property(fentastic.diag.v7.last_list),$PARAM[list_id])</visible>
             </control>
-
-
-
-
-
-
-
-
-
-
 
             <control type="label">
                 <width max="710">auto</width>
@@ -235,8 +221,6 @@
             </control>
         </definition>
     </include>
-
-
 
 <include name="CategoryLabel">
 		<!-- TODO Add one-click functionality for Trakt Manager, viewing of trailers etc -->
@@ -756,7 +740,6 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.list_event,$PARAM[list_id],Home)</onfocus>
         <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>115</top>
@@ -825,7 +808,6 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.list_event,$PARAM[list_id],Home)</onfocus>
         <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
 				<visible>$PARAM[visible]</visible>
 				<left>0</left>
@@ -890,7 +872,6 @@
 			</include>
       <control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.list_event,$PARAM[list_id],Home)</onfocus>
         <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
         <left>0</left>
         <top>115</top>
@@ -955,7 +936,6 @@
 			</include>
       <control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.list_event,$PARAM[list_id],Home)</onfocus>
         <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
 				<visible>$PARAM[visible]</visible>
         <left>0</left>
@@ -1020,7 +1000,6 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.list_event,$PARAM[list_id],Home)</onfocus>
         <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>115</top>
@@ -1086,7 +1065,6 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.list_event,$PARAM[list_id],Home)</onfocus>
         <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>115</top>
@@ -1151,7 +1129,6 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.list_event,$PARAM[list_id],Home)</onfocus>
         <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>115</top>
@@ -1215,7 +1192,6 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.list_event,$PARAM[list_id],Home)</onfocus>
         <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>115</top>
@@ -1288,7 +1264,6 @@
 			<!-- Widget Height Spacing -->
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.list_event,$PARAM[list_id],Home)</onfocus>
         <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
 				<visible>Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating</visible>
 				<left>0</left>
@@ -1371,7 +1346,6 @@
 			<!-- Widget Height Spacing -->
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.list_event,$PARAM[list_id],Home)</onfocus>
         <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
 				<visible>Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating</visible>
 				<left>0</left>
@@ -1453,7 +1427,6 @@
 			<!-- Widget Height Spacing -->
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.list_event,$PARAM[list_id],Home)</onfocus>
         <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>101</top>
@@ -1533,7 +1506,6 @@
 			<!-- Widget Height Spacing -->
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.list_event,$PARAM[list_id],Home)</onfocus>
         <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>106</top>
@@ -1613,7 +1585,6 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.list_event,$PARAM[list_id],Home)</onfocus>
         <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>110</top>
@@ -1766,7 +1737,6 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.list_event,$PARAM[list_id],Home)</onfocus>
         <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>110</top>
@@ -1963,7 +1933,6 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.list_event,$PARAM[list_id],Home)</onfocus>
         <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>120</top>
@@ -2029,7 +1998,6 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.list_event,$PARAM[list_id],Home)</onfocus>
         <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>120</top>
@@ -2212,7 +2180,6 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.list_event,$PARAM[list_id],Home)</onfocus>
         <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>100</top>
@@ -2605,9 +2572,6 @@
 		<orientation>horizontal</orientation>
 		<onleft>9000</onleft>
 		<onright>$PARAM[list_id]</onright>
-        <!-- FENTASTIC_CHARCOAL_FOCUS_MEMORY_V6: trace list focus, no action on artwork or Helper. -->
-        <onfocus condition="String.IsEqual($PARAM[list_id],19011)">SetProperty(fentastic.charcoal.trace.last_row,19011,Home)</onfocus>
-        <onfocus condition="String.IsEqual($PARAM[list_id],19012)">SetProperty(fentastic.charcoal.trace.last_row,19012,Home)</onfocus>
 		<onback>SetFocus($PARAM[list_id],0,absolute)</onback>
 		<onback>9000</onback>
         <include content="FentasticHeaderDirectDown" condition="$PARAM[has_next_header]">
@@ -2622,9 +2586,6 @@
     <orientation>horizontal</orientation>
     <onleft>9000</onleft>
     <onright>$PARAM[list_id]</onright>
-        <!-- FENTASTIC_CHARCOAL_FOCUS_MEMORY_V6: trace list focus, no action on artwork or Helper. -->
-        <onfocus condition="String.IsEqual($PARAM[list_id],19011)">SetProperty(fentastic.charcoal.trace.last_row,19011,Home)</onfocus>
-        <onfocus condition="String.IsEqual($PARAM[list_id],19012)">SetProperty(fentastic.charcoal.trace.last_row,19012,Home)</onfocus>
 		<onback>9000</onback>
     <onback>SetFocus($PARAM[list_id],0,absolute)</onback>
     <onfocus>RunScript(script.fentastic.helper,mode=widget_monitor&amp;list_id=$PARAM[list_id])</onfocus>
@@ -3143,8 +3104,6 @@
                 </control>
         </definition>
     <param name="owner_id">0</param></include>
-
-
 
 <!-- FENTASTIC_CUSTOM_DIRECTIONAL_ALL_V1 -->
 </includes>

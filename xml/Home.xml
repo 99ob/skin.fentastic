@@ -30,39 +30,11 @@
 			<!-- WIDGETS GROUP -->
 			<control type="group" id="2000">
 				<!-- Opacity only: keep the widget controls loaded and focusable. -->
-				<animation effect="fade" start="100" end="0" time="200" condition="String.EndsWith(System.CurrentControlId,664) + [String.StartsWith(System.CurrentControlId,19) | String.StartsWith(System.CurrentControlId,22) | String.StartsWith(System.CurrentControlId,23) | String.StartsWith(System.CurrentControlId,24) | String.StartsWith(System.CurrentControlId,25)]">Conditional</animation>
+				<animation effect="fade" start="100" end="0" time="200" delay="3000" condition="String.EndsWith(System.CurrentControlId,664) + [String.StartsWith(System.CurrentControlId,19) | String.StartsWith(System.CurrentControlId,22) | String.StartsWith(System.CurrentControlId,23) | String.StartsWith(System.CurrentControlId,24) | String.StartsWith(System.CurrentControlId,25)]">Conditional</animation>
 				<left>462</left>
 				<include>OpenClose_Right</include>
 				<visible>!Skin.HasSetting(TrailerPlaying)</visible>
 				<animation effect="slide" time="700" start="1380,0" end="0,0" tween="sine" easing="inout">VisibleChange</animation>
-				<control type="group" id="27000">
-					<visible>false</visible>
-					<include content="Visible_Right_Delayed">
-						<param name="id" value="addons"/>
-					</include>
-					<control type="grouplist" id="27001">
-						<include>WidgetGroupListCommon</include>
-						<pagecontrol>27010</pagecontrol>
-						<include content="WidgetListSquare">
-							<param name="content_path" value="addons://sources/video/"/>
-							<param name="widget_header" value="$LOCALIZE[1037]"/>
-							<param name="widget_target" value="videos"/>
-							<param name="sortby" value="lastused"/>
-							<param name="sortorder" value="descending"/>
-							<param name="list_id" value="27100"/>
-							<param name="fallback_icon" value="DefaultAddon.png"/>
-						</include>
-						<include content="WidgetListSquare">
-							<param name="content_path" value="addons://sources/executable/"/>
-							<param name="widget_header" value="$LOCALIZE[1043]"/>
-							<param name="widget_target" value="programs"/>
-							<param name="sortby" value="lastused"/>
-							<param name="sortorder" value="descending"/>
-							<param name="list_id" value="27300"/>
-							<param name="fallback_icon" value="DefaultAddon.png"/>
-						</include>
-					</control>
-				</control>
 				<!-- MOVIES -->
 				<control type="group" id="19000">
 					<visible>String.IsEqual(Container(9000).ListItem.Property(id),movies)</visible>
