@@ -29,6 +29,8 @@
 			<animation effect="fade" start="100" end="0" time="200" tween="sine" condition="$EXP[infodialog_active]">Conditional</animation>
 			<!-- WIDGETS GROUP -->
 			<control type="group" id="2000">
+				<!-- Opacity only: keep the widget controls loaded and focusable. -->
+				<animation effect="fade" start="100" end="0" time="200" condition="String.EndsWith(System.CurrentControlId,664) + [String.StartsWith(System.CurrentControlId,19) | String.StartsWith(System.CurrentControlId,22) | String.StartsWith(System.CurrentControlId,23) | String.StartsWith(System.CurrentControlId,24) | String.StartsWith(System.CurrentControlId,25)]">Conditional</animation>
 				<left>462</left>
 				<include>OpenClose_Right</include>
 				<visible>!Skin.HasSetting(TrailerPlaying)</visible>
