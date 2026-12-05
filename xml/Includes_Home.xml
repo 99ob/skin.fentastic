@@ -9,8 +9,6 @@
 	</include>
 
 
-    <!-- FENTASTIC_DIRECT_WIDGET_IDENTITY_V2: header and persistent Home panel read the original widget directly. -->
-    <!-- Focus navigation only. No item data is copied into window properties. -->
     <include name="FentasticHeaderDirectDown">
         <param name="list_id">0</param>
         <param name="next_header_id">0</param>
@@ -53,8 +51,8 @@
 
 
                 <!-- FENTASTIC_CHARCOAL_OWNER_DIRECTIONAL_V1: preserve the last focused widget row when entering header -->
-                <onfocus condition="String.IsEqual(Window(Home).Property(fentastic.diag.v7.last_list),$PARAM[list_id])">SetProperty(fentastic.charcoal.widget_id,$PARAM[list_id],Home)</onfocus>
-                <onfocus condition="!String.IsEqual(Window(Home).Property(fentastic.diag.v7.last_list),$PARAM[list_id])">SetProperty(fentastic.charcoal.widget_id,$PARAM[previous_widget_id],Home)</onfocus>
+                <onfocus condition="String.IsEqual(Window(Home).Property(fentastic.charcoal.last_list),$PARAM[list_id])">SetProperty(fentastic.charcoal.widget_id,$PARAM[list_id],Home)</onfocus>
+                <onfocus condition="!String.IsEqual(Window(Home).Property(fentastic.charcoal.last_list),$PARAM[list_id])">SetProperty(fentastic.charcoal.widget_id,$PARAM[previous_widget_id],Home)</onfocus>
                 <onfocus>SetProperty(fentastic.charcoal.active,yes,Home)</onfocus>
 
                 <onunfocus>ClearProperty(fentastic.charcoal.active,Home)</onunfocus>
@@ -63,9 +61,34 @@
     </include>
 
 <!-- Header-only title and rating icons; the regular widget header remains unchanged. -->
+    <include name="FentasticCharcoalHeaderRating">
+        <param name="rating"/><param name="image"/><param name="setting"/>
+        <definition>
+                <control type="grouplist">
+                    <width>95</width>
+                    <orientation>horizontal</orientation>
+                    <itemgap>8</itemgap>
+                    <align>left</align>
+                    <visible>!String.IsEmpty(Window(Home).Property(fentastic.$PARAM[rating])) + !Skin.HasSetting($PARAM[setting])</visible>
+                    <control type="image">
+                        <width>35</width>
+                        <height>32</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture>$INFO[Window(Home).Property(fentastic.$PARAM[image])]</texture>
+                    </control>
+                    <control type="label">
+                        <width max="60">auto</width>
+                        <height>32</height>
+                        <align>left</align>
+                        <label>$INFO[Window(Home).Property(fentastic.$PARAM[rating])]</label>
+                        <shadowcolor>text_shadow</shadowcolor>
+                    </control>
+                </control>
+        </definition>
+    </include>
+
     <include name="FentasticCharcoalHeaderDirectScores">
         <param name="list_id">0</param>
-        <param name="previous_list_id">0</param>
         <param name="previous_widget_id">0</param>
         <param name="label"/>
         <definition>
@@ -74,7 +97,7 @@
                 <label>$PARAM[label]$INFO[Container($PARAM[previous_widget_id]).ListItem.Label,[B] | [/B]]</label>
                 <shadowcolor>text_shadow</shadowcolor>
                 <scroll>true</scroll>
-                <visible>Control.HasFocus($PARAM[list_id]664) + !String.IsEqual(Window(Home).Property(fentastic.diag.v7.last_list),$PARAM[list_id])</visible>
+                <visible>Control.HasFocus($PARAM[list_id]664) + !String.IsEqual(Window(Home).Property(fentastic.charcoal.last_list),$PARAM[list_id])</visible>
             </control>
 
             <control type="label">
@@ -82,134 +105,32 @@
                 <label>$PARAM[label]$INFO[Container($PARAM[list_id]).ListItem.Label,[B] | [/B]]</label>
                 <shadowcolor>text_shadow</shadowcolor>
                 <scroll>true</scroll>
-                <visible>Control.HasFocus($PARAM[list_id]664) + String.IsEqual(Window(Home).Property(fentastic.diag.v7.last_list),$PARAM[list_id])</visible>
+                <visible>Control.HasFocus($PARAM[list_id]664) + String.IsEqual(Window(Home).Property(fentastic.charcoal.last_list),$PARAM[list_id])</visible>
             </control>
 
             <control type="grouplist">
                 <orientation>horizontal</orientation>
                 <aligny>center</aligny>
                 <itemgap>25</itemgap>
-                <visible>!Skin.HasSetting(Disable.RatingsINF) + !String.IsEmpty(Skin.String(mdblist_api_key)) + [!String.IsEmpty(Window(Home).Property(fentastic.metascore)) | !String.IsEmpty(Window(Home).Property(fentastic.tomatoMeter)) | !String.IsEmpty(Window(Home).Property(fentastic.tomatoUserMeter)) | !String.IsEmpty(Window(Home).Property(fentastic.imdbRating)) | !String.IsEmpty(Window(Home).Property(fentastic.popularRating)) | !String.IsEmpty(Window(Home).Property(fentastic.tmdbRating))] + Control.HasFocus($PARAM[list_id]664) + String.EndsWith(System.CurrentControlId,664)</visible>
-                <control type="grouplist">
-                    <width>95</width>
-                    <orientation>horizontal</orientation>
-                    <itemgap>8</itemgap>
-                    <align>left</align>
-                    <visible>!String.IsEmpty(Window(Home).Property(fentastic.metascore)) + !Skin.HasSetting(Disable.MetacriticRating)</visible>
-                    <control type="image">
-                        <width>35</width>
-                        <height>32</height>
-                        <aspectratio>keep</aspectratio>
-                        <texture>$INFO[Window(Home).Property(fentastic.metascoreImage)]</texture>
-                    </control>
-                    <control type="label">
-                        <width max="60">auto</width>
-                        <height>32</height>
-                        <align>left</align>
-                        <label>$INFO[Window(Home).Property(fentastic.metascore)]</label>
-                        <shadowcolor>text_shadow</shadowcolor>
-                    </control>
-                </control>
-                <control type="grouplist">
-                    <width>95</width>
-                    <orientation>horizontal</orientation>
-                    <itemgap>8</itemgap>
-                    <align>left</align>
-                    <visible>!String.IsEmpty(Window(Home).Property(fentastic.tomatoMeter)) + !Skin.HasSetting(Disable.RTCRating)</visible>
-                    <control type="image">
-                        <width>35</width>
-                        <height>32</height>
-                        <aspectratio>keep</aspectratio>
-                        <texture>$INFO[Window(Home).Property(fentastic.tomatoImage)]</texture>
-                    </control>
-                    <control type="label">
-                        <width max="60">auto</width>
-                        <height>32</height>
-                        <align>left</align>
-                        <label>$INFO[Window(Home).Property(fentastic.tomatoMeter)]</label>
-                        <shadowcolor>text_shadow</shadowcolor>
-                    </control>
-                </control>
-                <control type="grouplist">
-                    <width>95</width>
-                    <orientation>horizontal</orientation>
-                    <itemgap>8</itemgap>
-                    <align>left</align>
-                    <visible>!String.IsEmpty(Window(Home).Property(fentastic.tomatoUserMeter)) + !Skin.HasSetting(Disable.RTARating)</visible>
-                    <control type="image">
-                        <width>35</width>
-                        <height>32</height>
-                        <aspectratio>keep</aspectratio>
-                        <texture>$INFO[Window(Home).Property(fentastic.tomatoUserImage)]</texture>
-                    </control>
-                    <control type="label">
-                        <width max="60">auto</width>
-                        <height>32</height>
-                        <align>left</align>
-                        <label>$INFO[Window(Home).Property(fentastic.tomatoUserMeter)]</label>
-                        <shadowcolor>text_shadow</shadowcolor>
-                    </control>
-                </control>
-                <control type="grouplist">
-                    <width>95</width>
-                    <orientation>horizontal</orientation>
-                    <itemgap>8</itemgap>
-                    <align>left</align>
-                    <visible>!String.IsEmpty(Window(Home).Property(fentastic.imdbRating)) + !Skin.HasSetting(Disable.IMDbRating)</visible>
-                    <control type="image">
-                        <width>35</width>
-                        <height>32</height>
-                        <aspectratio>keep</aspectratio>
-                        <texture>$INFO[Window(Home).Property(fentastic.imdbImage)]</texture>
-                    </control>
-                    <control type="label">
-                        <width max="60">auto</width>
-                        <height>32</height>
-                        <align>left</align>
-                        <label>$INFO[Window(Home).Property(fentastic.imdbRating)]</label>
-                        <shadowcolor>text_shadow</shadowcolor>
-                    </control>
-                </control>
-                <control type="grouplist">
-                    <width>95</width>
-                    <orientation>horizontal</orientation>
-                    <itemgap>8</itemgap>
-                    <align>left</align>
-                    <visible>!String.IsEmpty(Window(Home).Property(fentastic.popularRating)) + !Skin.HasSetting(Disable.IMDbPopularRating)</visible>
-                    <control type="image">
-                        <width>35</width>
-                        <height>32</height>
-                        <aspectratio>keep</aspectratio>
-                        <texture>$INFO[Window(Home).Property(fentastic.popularImage)]</texture>
-                    </control>
-                    <control type="label">
-                        <width max="60">auto</width>
-                        <height>32</height>
-                        <align>left</align>
-                        <label>$INFO[Window(Home).Property(fentastic.popularRating)]</label>
-                        <shadowcolor>text_shadow</shadowcolor>
-                    </control>
-                </control>
-                <control type="grouplist">
-                    <width>95</width>
-                    <orientation>horizontal</orientation>
-                    <itemgap>8</itemgap>
-                    <align>left</align>
-                    <visible>!String.IsEmpty(Window(Home).Property(fentastic.tmdbRating)) + !Skin.HasSetting(Disable.TMDbRating)</visible>
-                    <control type="image">
-                        <width>35</width>
-                        <height>32</height>
-                        <aspectratio>keep</aspectratio>
-                        <texture>$INFO[Window(Home).Property(fentastic.tmdbImage)]</texture>
-                    </control>
-                    <control type="label">
-                        <width max="60">auto</width>
-                        <height>32</height>
-                        <align>left</align>
-                        <label>$INFO[Window(Home).Property(fentastic.tmdbRating)]</label>
-                        <shadowcolor>text_shadow</shadowcolor>
-                    </control>
-                </control>
+                <visible>!Skin.HasSetting(Disable.RatingsINF) + !String.IsEmpty(Skin.String(mdblist_api_key)) + [!String.IsEmpty(Window(Home).Property(fentastic.metascore)) | !String.IsEmpty(Window(Home).Property(fentastic.tomatoMeter)) | !String.IsEmpty(Window(Home).Property(fentastic.tomatoUserMeter)) | !String.IsEmpty(Window(Home).Property(fentastic.imdbRating)) | !String.IsEmpty(Window(Home).Property(fentastic.popularRating)) | !String.IsEmpty(Window(Home).Property(fentastic.tmdbRating))] + Control.HasFocus($PARAM[list_id]664)</visible>
+                <include content="FentasticCharcoalHeaderRating">
+                    <param name="rating" value="metascore"/><param name="image" value="metascoreImage"/><param name="setting" value="Disable.MetacriticRating"/>
+                </include>
+                <include content="FentasticCharcoalHeaderRating">
+                    <param name="rating" value="tomatoMeter"/><param name="image" value="tomatoImage"/><param name="setting" value="Disable.RTCRating"/>
+                </include>
+                <include content="FentasticCharcoalHeaderRating">
+                    <param name="rating" value="tomatoUserMeter"/><param name="image" value="tomatoUserImage"/><param name="setting" value="Disable.RTARating"/>
+                </include>
+                <include content="FentasticCharcoalHeaderRating">
+                    <param name="rating" value="imdbRating"/><param name="image" value="imdbImage"/><param name="setting" value="Disable.IMDbRating"/>
+                </include>
+                <include content="FentasticCharcoalHeaderRating">
+                    <param name="rating" value="popularRating"/><param name="image" value="popularImage"/><param name="setting" value="Disable.IMDbPopularRating"/>
+                </include>
+                <include content="FentasticCharcoalHeaderRating">
+                    <param name="rating" value="tmdbRating"/><param name="image" value="tmdbImage"/><param name="setting" value="Disable.TMDbRating"/>
+                </include>
             </control>
         </definition>
     </include>
@@ -254,7 +175,6 @@
 						<visible>!Control.HasFocus($PARAM[list_id]) + !Control.HasFocus($PARAM[list_id]664)</visible>
 					</control>
                 <include content="FentasticCharcoalHeaderDirectScores">
-                    <param name="previous_list_id" value="$PARAM[previous_list_id]"/>
                     <param name="previous_widget_id" value="$PARAM[previous_widget_id]"/>
                     <param name="list_id" value="$PARAM[list_id]"/>
                     <param name="label" value="$PARAM[label]"/>
@@ -496,7 +416,6 @@
 						<visible>!Control.HasFocus($PARAM[list_id]) + !Control.HasFocus($PARAM[list_id]664)</visible>
 					</control>
                 <include content="FentasticCharcoalHeaderDirectScores">
-                    <param name="previous_list_id" value="$PARAM[previous_list_id]"/>
                     <param name="previous_widget_id" value="$PARAM[previous_widget_id]"/>
                     <param name="list_id" value="$PARAM[list_id]"/>
                     <param name="label" value="$PARAM[label]"/>
@@ -732,7 +651,7 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
+        <onfocus>SetProperty(fentastic.charcoal.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>115</top>
 				<onright>$PARAM[list_id]</onright>
@@ -800,7 +719,7 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
+        <onfocus>SetProperty(fentastic.charcoal.last_list,$PARAM[list_id],Home)</onfocus>
 				<visible>$PARAM[visible]</visible>
 				<left>0</left>
 				<top>115</top>
@@ -864,7 +783,7 @@
 			</include>
       <control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
+        <onfocus>SetProperty(fentastic.charcoal.last_list,$PARAM[list_id],Home)</onfocus>
         <left>0</left>
         <top>115</top>
         <right>0</right>
@@ -928,7 +847,7 @@
 			</include>
       <control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
+        <onfocus>SetProperty(fentastic.charcoal.last_list,$PARAM[list_id],Home)</onfocus>
 				<visible>$PARAM[visible]</visible>
         <left>0</left>
         <top>115</top>
@@ -992,7 +911,7 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
+        <onfocus>SetProperty(fentastic.charcoal.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>115</top>
 				<onright>$PARAM[list_id]</onright>
@@ -1057,7 +976,7 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
+        <onfocus>SetProperty(fentastic.charcoal.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>115</top>
 				<onright>$PARAM[list_id]</onright>
@@ -1121,7 +1040,7 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
+        <onfocus>SetProperty(fentastic.charcoal.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>115</top>
 				<onright>$PARAM[list_id]</onright>
@@ -1184,7 +1103,7 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
+        <onfocus>SetProperty(fentastic.charcoal.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>115</top>
 				<onright>$PARAM[list_id]</onright>
@@ -1256,7 +1175,7 @@
 			<!-- Widget Height Spacing -->
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
+        <onfocus>SetProperty(fentastic.charcoal.last_list,$PARAM[list_id],Home)</onfocus>
 				<visible>Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating</visible>
 				<left>0</left>
 				<top>101</top>
@@ -1338,7 +1257,7 @@
 			<!-- Widget Height Spacing -->
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
+        <onfocus>SetProperty(fentastic.charcoal.last_list,$PARAM[list_id],Home)</onfocus>
 				<visible>Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating</visible>
 				<left>0</left>
 				<top>106</top>
@@ -1419,7 +1338,7 @@
 			<!-- Widget Height Spacing -->
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
+        <onfocus>SetProperty(fentastic.charcoal.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>101</top>
 				<right>0</right>
@@ -1498,7 +1417,7 @@
 			<!-- Widget Height Spacing -->
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
+        <onfocus>SetProperty(fentastic.charcoal.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>106</top>
 				<right>0</right>
@@ -1577,7 +1496,7 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
+        <onfocus>SetProperty(fentastic.charcoal.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>110</top>
 				<right>0</right>
@@ -1729,7 +1648,7 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
+        <onfocus>SetProperty(fentastic.charcoal.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>110</top>
 				<right>0</right>
@@ -1925,7 +1844,7 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
+        <onfocus>SetProperty(fentastic.charcoal.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>120</top>
 				<right>0</right>
@@ -1990,7 +1909,7 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
+        <onfocus>SetProperty(fentastic.charcoal.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>120</top>
 				<right>0</right>
@@ -2172,7 +2091,7 @@
 			</include>
 			<control type="fixedlist" id="$PARAM[list_id]">
         <!-- FENTASTIC_FOCUS_EVENT_V7_ACTUAL_LIST: production last-focused-row tracking for directional headers. -->
-        <onfocus>SetProperty(fentastic.diag.v7.last_list,$PARAM[list_id],Home)</onfocus>
+        <onfocus>SetProperty(fentastic.charcoal.last_list,$PARAM[list_id],Home)</onfocus>
 				<left>0</left>
 				<top>100</top>
 				<right>0</right>
@@ -2943,107 +2862,5 @@
 			</control>
 		</definition>
 	</include>
-    <!-- Charcoal belongs to one generated widget. No dynamic source switch. -->
-    <include name="FentasticCharcoalRating">
-        <param name="rating"/><param name="image"/><param name="setting"/>
-        <param name="width">60</param><param name="image_height">36</param>
-        <definition>
-            <control type="grouplist">
-                <width>$PARAM[width]</width><orientation>vertical</orientation>
-                <itemgap>5</itemgap><align>center</align>
-                <visible>!String.IsEmpty(Window(Home).Property(fentastic.$PARAM[rating])) + !Skin.HasSetting($PARAM[setting])</visible>
-                <control type="image">
-                    <width>$PARAM[width]</width><height>$PARAM[image_height]</height><aspectratio>keep</aspectratio>
-                    <texture>$INFO[Window(Home).Property(fentastic.$PARAM[image])]</texture>
-                </control>
-                <control type="label">
-                    <width max="$PARAM[width]">auto</width><height>42</height>
-                    <align>center</align><textcolor>unfocused_text</textcolor>
-                    <label>$INFO[Window(Home).Property(fentastic.$PARAM[rating])]</label>
-                </control>
-            </control>
-        </definition>
-    </include>
-    <include name="FentasticCharcoalLivePanel">
-        <!--FENTASTIC_ALL_GENERATED_CHARCOAL_V1: generated widget owner is exclusive; legacy groups retained but hidden--><param name="widget_id">0</param>
-        <param name="header_id">0</param>
-        <definition>
-            <control type="group">
-                <width>550</width>
-                <visible>String.IsEqual(System.CurrentControlId,$PARAM[header_id]) + !Skin.HasSetting(TrailerPlaying)</visible>
-
-                <control type="group">
-                    <!-- FENTASTIC_CHARCOAL_PLOT_FLASH_GUARD_V1: hide stale content until header owner and last focused row agree -->
-                <visible>String.IsEqual(Window(Home).Property(fentastic.charcoal.widget_id),$PARAM[owner_id]) + String.IsEqual(Window(Home).Property(fentastic.diag.v7.last_list),$PARAM[widget_id])</visible>
-                <include>OpenClose_Left</include>
-                <control type="image">
-                    <left>30</left><top>50</top><width>395</width><height>153</height>
-                    <texture background="true">$INFO[Container($PARAM[widget_id]).ListItem.Art(clearlogo)]</texture>
-                    <aspectratio align="center">keep</aspectratio>
-                </control>
-                <control type="textbox">
-                    <left>30</left><top>75</top><width>430</width><height>98</height>
-                    <font>font36_title</font><aligny>center</aligny>
-                    <label>$INFO[Container($PARAM[widget_id]).ListItem.Label]</label>
-                    <visible>String.IsEmpty(Container($PARAM[widget_id]).ListItem.Art(clearlogo))</visible>
-                </control>
-                <control type="grouplist">
-                    <left>30</left><top>239</top><width>410</width>
-                    <orientation>vertical</orientation><itemgap>13</itemgap>
-                    <control type="textbox">
-                        <height>auto</height>
-                        <visible>String.IsEqual(Container($PARAM[widget_id]).ListItem.DBType,tvshow)</visible>
-                        <label>$INFO[Container($PARAM[widget_id]).ListItem.Year]$INFO[Container($PARAM[widget_id]).ListItem.Mpaa, • ]$INFO[Container($PARAM[widget_id]).ListItem.Studio, • ]$INFO[Container($PARAM[widget_id]).ListItem.Genre, • ]$INFO[Container($PARAM[widget_id]).ListItem.Property(TotalSeasons), • , seasons]$INFO[Container($PARAM[widget_id]).ListItem.Status, • ]</label>
-                        <textcolor>unfocused_text</textcolor>
-                    </control>
-                    <control type="textbox">
-                        <height>auto</height>
-                        <visible>!String.IsEqual(Container($PARAM[widget_id]).ListItem.DBType,tvshow)</visible>
-                        <label>$INFO[Container($PARAM[widget_id]).ListItem.Year]$INFO[Container($PARAM[widget_id]).ListItem.Mpaa, • ]$INFO[Container($PARAM[widget_id]).ListItem.Genre, • ]$INFO[Container($PARAM[widget_id]).ListItem.Director, • ]$INFO[Container($PARAM[widget_id]).ListItem.Duration, • ]$INFO[Container($PARAM[widget_id]).ListItem.EndTime, • Ends at: ]</label>
-                        <textcolor>unfocused_text</textcolor>
-                    </control>
-                    <control type="grouplist">
-                        <orientation>horizontal</orientation><aligny>center</aligny>
-                        <itemgap>7</itemgap><height>90</height>
-                        <visible>!Skin.HasSetting(Disable.RatingsINF) + !String.IsEmpty(Skin.String(mdblist_api_key))</visible>
-                        <include content="FentasticCharcoalRating">
-                            <param name="rating" value="metascore"/><param name="image" value="metascoreImage"/>
-                            <param name="setting" value="Disable.MetacriticRating"/><param name="width" value="60"/><param name="image_height" value="36"/>
-                        </include>
-                        <include content="FentasticCharcoalRating">
-                            <param name="rating" value="tomatoMeter"/><param name="image" value="tomatoImage"/>
-                            <param name="setting" value="Disable.RTCRating"/><param name="width" value="60"/><param name="image_height" value="36"/>
-                        </include>
-                        <include content="FentasticCharcoalRating">
-                            <param name="rating" value="tomatoUserMeter"/><param name="image" value="tomatoUserImage"/>
-                            <param name="setting" value="Disable.RTARating"/><param name="width" value="60"/><param name="image_height" value="36"/>
-                        </include>
-                        <include content="FentasticCharcoalRating">
-                            <param name="rating" value="imdbRating"/><param name="image" value="imdbImage"/>
-                            <param name="setting" value="Disable.IMDbRating"/><param name="width" value="60"/><param name="image_height" value="36"/>
-                        </include>
-                        <include content="FentasticCharcoalRating">
-                            <param name="rating" value="popularRating"/><param name="image" value="popularImage"/>
-                            <param name="setting" value="Disable.IMDbPopularRating"/><param name="width" value="77"/><param name="image_height" value="36"/>
-                        </include>
-                        <include content="FentasticCharcoalRating">
-                            <param name="rating" value="tmdbRating"/><param name="image" value="tmdbImage"/>
-                            <param name="setting" value="Disable.TMDbRating"/><param name="width" value="65"/><param name="image_height" value="33"/>
-                        </include>
-                    </control>
-                    <control type="textbox">
-                        <height max="460">auto</height><bottom>70</bottom>
-                        <label>$INFO[Container($PARAM[widget_id]).ListItem.Plot]</label>
-                        <textcolor>unfocused_text</textcolor>
-                        <autoscroll delay="7000" time="2000" repeat="7000">Skin.HasSetting(autoscroll)</autoscroll>
-                    </control>
-                </control>
-
-                </control>
-
-                </control>
-        </definition>
-    <param name="owner_id">0</param></include>
-
 <!-- FENTASTIC_CUSTOM_DIRECTIONAL_ALL_V1 -->
 </includes>

@@ -51,6 +51,7 @@
 	<constant name="list_bottom_offset">70</constant>
 	<constant name="list_top_offset">110</constant>
 	<constant name="list_item_height">68</constant>
+	<expression name="charcoal_header_focus">String.EndsWith(System.CurrentControlId,664)</expression>
 	<expression name="infodialog_active">Window.IsActive(musicinformation) | Window.IsActive(songinformation) | Window.IsActive(movieinformation) | Window.IsActive(addoninformation) | Window.IsActive(pvrguideinfo) | Window.IsActive(pvrrecordinginfo) | Window.IsActive(pictureinfo) | Window.IsVisible(script-embuary-video.xml) | Window.IsVisible(script-embuary-person.xml) | Window.IsVisible(script-embuary-image.xml)</expression>
 	<expression name="sidebar_visible">ControlGroup(9000).HasFocus | Control.HasFocus(6130) | Control.HasFocus(6131)</expression>
 	<expression name="ProgessBarMovie">String.IsEqual(ListItem.DBtype,movie) + !String.IsEmpty(Container($PARAM[id]).ListItem.Property(WatchedProgress)) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedProgress),0)</expression>
@@ -1118,7 +1119,7 @@
 	</include>
 	<include name="ColoredBackgroundImages">
 		<control type="image">
-			<visible>[Skin.HasSetting(no_fanart) | [String.IsEmpty(Listitem.Art(fanart)) + ![Window.IsActive(Home) + String.EndsWith(System.CurrentControlId,664)]]] + !Player.HasMedia + !Skin.HasSetting(TrailerPlaying)</visible>
+			<visible>[Skin.HasSetting(no_fanart) | [String.IsEmpty(Listitem.Art(fanart)) + ![Window.IsActive(Home) + $EXP[charcoal_header_focus]]]] + !Player.HasMedia + !Skin.HasSetting(TrailerPlaying)</visible>
 			<depth>DepthBackground</depth>
 			<include>FullScreenDimensions</include>
 			<aspectratio>scale</aspectratio>
@@ -1380,7 +1381,7 @@
 				<right>$PARAM[right]</right>
 				<top>$PARAM[top]</top>
 				<height>$PARAM[height]</height>
-			<visible>[String.IsEqual(ListItem.DBtype,movie) | String.IsEqual(ListItem.DBtype,tvshow) | String.IsEqual(ListItem.DBtype,season) | String.IsEqual(ListItem.DBtype,episode) | VideoPlayer.Content(LiveTV)] | [Window.IsActive(Home) + String.EndsWith(System.CurrentControlId,664)]</visible>
+			<visible>[String.IsEqual(ListItem.DBtype,movie) | String.IsEqual(ListItem.DBtype,tvshow) | String.IsEqual(ListItem.DBtype,season) | String.IsEqual(ListItem.DBtype,episode) | VideoPlayer.Content(LiveTV)] | [Window.IsActive(Home) + $EXP[charcoal_header_focus]]</visible>
 			</control>
 		</definition>
 	</include>
@@ -1732,6 +1733,21 @@
 	</include>
 
 	<include name="RatingsInfoPanel">
+		<param name="left"/>
+		<param name="width"/>
+		<param name="top"/>
+		<param name="ratings_spacing"/>
+		<param name="height_noalt"/>
+		<param name="height_alt_movie"/>
+		<param name="height_alt_tvshow"/>
+		<param name="episode_text">Season $INFO[ListItem.Season], Episode $INFO[ListItem.Episode]</param>
+		<param name="episode_visible">String.IsEqual(ListItem.DbType,episode)</param>
+		<param name="summary">$VAR[InfoPanelTop]</param>
+		<param name="plot">$VAR[InfoPanelBottom]</param>
+		<param name="ratings_visible">[String.IsEqual(ListItem.DBtype,movie) | String.IsEqual(ListItem.DBtype,tvshow) | String.IsEqual(ListItem.DBtype,season) | String.IsEqual(ListItem.DBtype,episode)] + [!String.IsEmpty(ListItem.Genre) | String.IsEqual(ListItem.Property(fentastic.cache_item),true)]</param>
+		<param name="tvshow">String.IsEqual(ListItem.DBtype,tvshow)</param>
+		<param name="movie_or_episode">[String.IsEqual(ListItem.DBtype,movie) | String.IsEqual(ListItem.DBtype,episode) | String.IsEqual(ListItem.DBtype,season)]</param>
+		<definition>
 		<control type="grouplist">
 			<left>$PARAM[left]</left>
 			<width>$PARAM[width]</width>
@@ -1741,13 +1757,13 @@
 			<control type="textbox">
 				<height>auto</height>
 				<font>font36_title</font>
-				<label>Season $INFO[ListItem.Season], Episode $INFO[ListItem.Episode]</label>
+				<label>$PARAM[episode_text]</label>
 				<textcolor>unfocused_text</textcolor>
-				<visible>String.IsEqual(ListItem.DbType,episode)</visible>
+				<visible>$PARAM[episode_visible]</visible>
 			</control>
 			<control type="textbox">
 				<height>auto</height>
-				<label>$VAR[InfoPanelTop]</label>
+				<label>$PARAM[summary]</label>
 				<textcolor>unfocused_text</textcolor>
 			</control>
 			<control type="grouplist">
@@ -1755,7 +1771,7 @@
 				<orientation>horizontal</orientation>
 				<itemgap>$PARAM[ratings_spacing]</itemgap>
 				<aligny>center</aligny>
-				<visible>[String.IsEqual(ListItem.DBtype,movie) | String.IsEqual(ListItem.DBtype,tvshow) | String.IsEqual(ListItem.DBtype,season) | String.IsEqual(ListItem.DBtype,episode)] + [!String.IsEmpty(ListItem.Genre) | String.IsEqual(ListItem.Property(fentastic.cache_item),true)]</visible>
+				<visible>$PARAM[ratings_visible]</visible>
 				<control type="grouplist">
 					<width>60</width>
 					<orientation>vertical</orientation>
@@ -1898,7 +1914,7 @@
 			<control type="textbox">
 				<height max="$PARAM[height_noalt]">auto</height>
 				<bottom>70</bottom>
-				<label>$VAR[InfoPanelBottom]</label>
+				<label>$PARAM[plot]</label>
 				<textcolor>unfocused_text</textcolor>
 				<autoscroll delay="7000" time="2000" repeat="7000">Skin.HasSetting(autoscroll)</autoscroll>
 				<visible>!Skin.HasSetting(Enable.AlternateInfo)</visible>
@@ -1906,20 +1922,21 @@
 			<control type="textbox">
 				<height max="$PARAM[height_alt_movie]">auto</height>
 				<bottom>70</bottom>
-				<label>$VAR[InfoPanelBottom]</label>
+				<label>$PARAM[plot]</label>
 				<textcolor>unfocused_text</textcolor>
 				<autoscroll delay="5000" time="2000" repeat="5000">Skin.HasSetting(autoscroll)</autoscroll>
-				<visible>Skin.HasSetting(Enable.AlternateInfo) + [String.IsEqual(ListItem.DBtype,movie) | String.IsEqual(ListItem.DBtype,episode) | String.IsEqual(ListItem.DBtype,season)]</visible>
+				<visible>Skin.HasSetting(Enable.AlternateInfo) + $PARAM[movie_or_episode]</visible>
 			</control>
 			<control type="textbox">
 				<height max="$PARAM[height_alt_tvshow]">auto</height>
 				<bottom>70</bottom>
-				<label>$VAR[InfoPanelBottom]</label>
+				<label>$PARAM[plot]</label>
 				<textcolor>unfocused_text</textcolor>
 				<autoscroll delay="5000" time="2000" repeat="5000">Skin.HasSetting(autoscroll)</autoscroll>
-				<visible>Skin.HasSetting(Enable.AlternateInfo) + String.IsEqual(ListItem.DBtype,tvshow)</visible>
+				<visible>Skin.HasSetting(Enable.AlternateInfo) + $PARAM[tvshow]</visible>
 			</control>
 		</control>
+		</definition>
 	</include>
 
 </includes>

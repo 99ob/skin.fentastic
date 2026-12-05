@@ -30,7 +30,7 @@
 			<!-- WIDGETS GROUP -->
 			<control type="group" id="2000">
 				<!-- Opacity only: keep the widget controls loaded and focusable. -->
-				<animation effect="fade" start="100" end="0" time="200" delay="3000" condition="String.EndsWith(System.CurrentControlId,664) + [String.StartsWith(System.CurrentControlId,19) | String.StartsWith(System.CurrentControlId,22) | String.StartsWith(System.CurrentControlId,23) | String.StartsWith(System.CurrentControlId,24) | String.StartsWith(System.CurrentControlId,25)]">Conditional</animation>
+				<animation effect="fade" start="100" end="0" time="200" delay="3000" condition="$EXP[charcoal_header_focus] + [String.StartsWith(System.CurrentControlId,19) | String.StartsWith(System.CurrentControlId,22) | String.StartsWith(System.CurrentControlId,23) | String.StartsWith(System.CurrentControlId,24) | String.StartsWith(System.CurrentControlId,25)]">Conditional</animation>
 				<left>462</left>
 				<include>OpenClose_Right</include>
 				<visible>!Skin.HasSetting(TrailerPlaying)</visible>
@@ -801,7 +801,7 @@
 				</include>
 				<control type="group">
 					<animation effect="slide" time="300" start="-492,0" end="0,0" tween="sine" easing="inout">VisibleChange</animation>
-					<visible allowhiddenfocus="true">![String.IsEqual(ListItem.DBtype,movie) | String.IsEqual(ListItem.DBtype,tvshow) | String.IsEqual(ListItem.DBtype,season) | String.IsEqual(ListItem.DBtype,episode)] + !String.EndsWith(System.CurrentControlId,664)</visible>
+					<visible allowhiddenfocus="true">![String.IsEqual(ListItem.DBtype,movie) | String.IsEqual(ListItem.DBtype,tvshow) | String.IsEqual(ListItem.DBtype,season) | String.IsEqual(ListItem.DBtype,episode)] + !$EXP[charcoal_header_focus]</visible>
 					<!-- TODO Add sideblade panel for direct editing of widgets, hiding sections, other shortcuts -->
 					<control type="fixedlist" id="9000">
 						<left>25</left>
@@ -1020,88 +1020,37 @@
 					</control>
 				</control>
 
-				<!-- Original poster panel; charcoal has independent per-widget panels. -->
-				<control type="group">
-					<width>550</width>
-					<visible>[String.IsEqual(ListItem.DBtype,movie) | String.IsEqual(ListItem.DBtype,tvshow) | String.IsEqual(ListItem.DBtype,season) | String.IsEqual(ListItem.DBtype,episode)] + !String.EndsWith(System.CurrentControlId,664)</visible>
-					<include>OpenClose_Left</include>
-					<control type="image">
-						<left>30</left>
-						<top>50</top>
-						<width>395</width>
-						<height>153</height>
-						<texture background="true">$VAR[ClearlogoVar]</texture>
-						<aspectratio align="center">keep</aspectratio>
-					</control>
-					<control type="textbox">
-						<top>75</top>
-						<left>30</left>
-						<width>430</width>
-						<aligny>center</aligny>
-						<height>98</height>
-						<font>font36_title</font>
-						<label>$INFO[ListItem.Label]</label>
-						<visible>String.IsEmpty(ListItem.Art(clearlogo))</visible>
-					</control>
-					<control type="group">
-						<visible>Skin.HasSetting(Disable.RatingsINF) | String.IsEmpty(Skin.String(mdblist_api_key))</visible>
-						<control type="textbox">
-							<left>30</left>
-							<top>239</top>
-							<width>410</width>
-							<bottom>60</bottom>
-							<label>$VAR[InfoPanel]</label>
-							<textcolor>unfocused_text</textcolor>
-							<autoscroll delay="10000" time="3000" repeat="10000">Skin.HasSetting(autoscroll)</autoscroll>
-						</control>
-						<control type="textbox">
-							<left>30</left>
-							<top>323</top>
-							<width>410</width>
-							<bottom>60</bottom>
-							<label>$VAR[InfoPanelEpisode]</label>
-							<textcolor>unfocused_text</textcolor>
-							<autoscroll delay="10000" time="3000" repeat="10000">Skin.HasSetting(autoscroll)</autoscroll>
-						</control>
-						<control type="textbox">
-							<left>30</left>
-							<top>213</top>
-							<width>410</width>
-							<aligny>center</aligny>
-							<height>110</height>
-							<bottom>60</bottom>
-							<font>font36_title</font>
-							<label>Season $INFO[ListItem.Season], Episode $INFO[ListItem.Episode]</label>
-							<visible>String.IsEqual(ListItem.DbType,episode)</visible>
-						</control>
-					</control>
-					<include condition="![Skin.HasSetting(Disable.RatingsINF) | String.IsEmpty(Skin.String(mdblist_api_key))]" content="RatingsInfoPanel">
-						<param name="left" value="30"/>
-						<param name="width" value="410"/>
-						<param name="top" value="239"/>
-						<param name="ratings_spacing" value="7"/>
-						<param name="height_noalt" value="460"/>
-						<param name="height_alt_movie" value="330"/>
-						<param name="height_alt_tvshow" value="290"/>
-					</include>
-					<!-- <control type="textbox">
-						<left>30</left>
-						<top>467</top>
-						<width>530</width>
-						<height>413</height>
-						<align>center</align>
-						<aligny>center</aligny>
-						<font>font27</font>
-						<textcolor>80FFFFFF</textcolor>
-						<label>$LOCALIZE[19055]</label>
-						<visible>String.IsEmpty(Listitem.Plot) + String.IsEmpty(Listitem.Tagline) + !ListItem.IsCollection + !ListItem.IsParentFolder</visible>
-					</control> -->
-				</control>
-            <include content="FentasticCharcoalPanelsMovieWidgets" condition="!Skin.HasSetting(HomeMenuNoMoviesButton)"/>
-            <include content="FentasticCharcoalPanelsTVShowWidgets" condition="!Skin.HasSetting(HomeMenuNoTVShowsButton)"/>
-            <include content="FentasticCharcoalPanelsCustom1Widgets" condition="true"/>
-            <include content="FentasticCharcoalPanelsCustom2Widgets" condition="true"/>
-            <include content="FentasticCharcoalPanelsCustom3Widgets" condition="true"/>
+                <!-- Persistent Home information panel. -->
+                <control type="group" id="11970">
+                    <width>550</width>
+                    <visible>[String.IsEqual(Window(Home).Property(fentastic.home.type),movie) | String.IsEqual(Window(Home).Property(fentastic.home.type),tvshow) | String.IsEqual(Window(Home).Property(fentastic.home.type),season) | String.IsEqual(Window(Home).Property(fentastic.home.type),episode)] + !Skin.HasSetting(TrailerPlaying)</visible>
+                    <include>OpenClose_Left</include>
+                    <control type="image">
+                        <left>30</left><top>50</top><width>395</width><height>153</height>
+                        <texture background="true">$INFO[Window(Home).Property(fentastic.home.logo)]</texture><aspectratio align="center">keep</aspectratio>
+                    </control>
+                    <control type="textbox">
+                        <left>30</left><top>75</top><width>430</width><height>98</height>
+                        <font>font36_title</font><aligny>center</aligny><label>$INFO[Window(Home).Property(fentastic.home.label)]</label>
+                        <visible>String.IsEmpty(Window(Home).Property(fentastic.home.logo))</visible>
+                    </control>
+                    <include content="RatingsInfoPanel">
+                        <param name="left" value="30"/>
+                        <param name="width" value="410"/>
+                        <param name="top" value="239"/>
+                        <param name="ratings_spacing" value="7"/>
+                        <param name="height_noalt" value="460"/>
+                        <param name="height_alt_movie" value="330"/>
+                        <param name="height_alt_tvshow" value="290"/>
+                        <param name="episode_text" value="$INFO[Window(Home).Property(fentastic.home.episode_label)]"/>
+                        <param name="episode_visible" value="String.IsEqual(Window(Home).Property(fentastic.home.type),episode)"/>
+                        <param name="summary" value="$INFO[Window(Home).Property(fentastic.home.summary)]"/>
+                        <param name="plot" value="$INFO[Window(Home).Property(fentastic.home.plot)]"/>
+                        <param name="ratings_visible" value="!Skin.HasSetting(Disable.RatingsINF) + !String.IsEmpty(Skin.String(mdblist_api_key)) + [!String.IsEmpty(Window(Home).Property(fentastic.home.genre)) | String.IsEqual(Window(Home).Property(fentastic.home.cache_item),true)]"/>
+                        <param name="tvshow" value="String.IsEqual(Window(Home).Property(fentastic.home.type),tvshow)"/>
+                        <param name="movie_or_episode" value="!String.IsEqual(Window(Home).Property(fentastic.home.type),tvshow)"/>
+                    </include>
+                </control>
 			</control>
 			<control type="group">
 				<depth>DepthBars</depth>
@@ -1132,7 +1081,7 @@
 			</control>
 			<control type="group">
         <animation effect="slide" time="300" start="-492,0" end="0,0" tween="sine" easing="inout">VisibleChange</animation>
-        <visible>![String.IsEqual(ListItem.DBtype,movie) | String.IsEqual(ListItem.DBtype,tvshow) | String.IsEqual(ListItem.DBtype,season) | String.IsEqual(ListItem.DBtype,episode)] + !Skin.HasSetting(TrailerPlaying) + !String.EndsWith(System.CurrentControlId,664)</visible>
+        <visible>![String.IsEqual(ListItem.DBtype,movie) | String.IsEqual(ListItem.DBtype,tvshow) | String.IsEqual(ListItem.DBtype,season) | String.IsEqual(ListItem.DBtype,episode)] + !Skin.HasSetting(TrailerPlaying) + !$EXP[charcoal_header_focus]</visible>
 				<depth>DepthBars</depth>
 				<animation effect="slide" end="0,-90" time="300" tween="sine" easing="inout" condition="$EXP[infodialog_active]">conditional</animation>
 				<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
@@ -1157,13 +1106,6 @@
         </control>
 			</control>
 		</control>
-
-
-
-
-
-
-
 
 </controls>
 </window>
