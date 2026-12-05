@@ -10,6 +10,8 @@
 	<onload condition="String.IsEmpty(Skin.String(current_search_provider))">Skin.SetString(current_search_provider,0)</onload>
 	<onload condition="String.IsEmpty(Skin.String(DefaultBackgroundBrightness))">Skin.SetString(DefaultBackgroundBrightness,Medium)</onload>
 	<onload condition="String.IsEmpty(Skin.String(DefaultFanartBrightness))">Skin.SetString(DefaultFanartBrightness,Medium)</onload>
+	<onload>ClearProperty(fentastic.charcoal.presentation,Home)</onload>
+	<onunload>ClearProperty(fentastic.charcoal.presentation,Home)</onunload>
 	<controls>
 		<include>DefaultBackground</include>
 		<control type="image">
@@ -30,7 +32,7 @@
 			<!-- WIDGETS GROUP -->
 			<control type="group" id="2000">
 				<!-- Opacity only: keep the widget controls loaded and focusable. -->
-				<animation effect="fade" start="100" end="0" time="200" delay="3000" condition="$EXP[charcoal_header_focus] + [String.StartsWith(System.CurrentControlId,19) | String.StartsWith(System.CurrentControlId,22) | String.StartsWith(System.CurrentControlId,23) | String.StartsWith(System.CurrentControlId,24) | String.StartsWith(System.CurrentControlId,25)]">Conditional</animation>
+				<animation effect="fade" start="100" end="0" time="200" condition="String.IsEqual(Window(Home).Property(fentastic.charcoal.presentation),yes) + $EXP[charcoal_header_focus] + [String.StartsWith(System.CurrentControlId,19) | String.StartsWith(System.CurrentControlId,22) | String.StartsWith(System.CurrentControlId,23) | String.StartsWith(System.CurrentControlId,24) | String.StartsWith(System.CurrentControlId,25)]">Conditional</animation>
 				<left>462</left>
 				<include>OpenClose_Right</include>
 				<visible>!Skin.HasSetting(TrailerPlaying)</visible>

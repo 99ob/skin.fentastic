@@ -46,8 +46,9 @@
                 <onback>9000</onback>
                 <onup>$PARAM[previous_widget_id]</onup>
                 <ondown>$PARAM[list_id]</ondown>
-                <!-- Charcoal is now the live Home panel; Enter does not open a dialog. -->
-                <onclick>Noop</onclick>
+                <!-- Enter toggles widget opacity independently of metadata ownership. -->
+                <onclick condition="String.IsEqual(Window(Home).Property(fentastic.charcoal.presentation),yes)">ClearProperty(fentastic.charcoal.presentation,Home)</onclick>
+                <onclick condition="!String.IsEqual(Window(Home).Property(fentastic.charcoal.presentation),yes)">SetProperty(fentastic.charcoal.presentation,yes,Home)</onclick>
 
 
                 <!-- FENTASTIC_CHARCOAL_OWNER_DIRECTIONAL_V1: preserve the last focused widget row when entering header -->
@@ -56,6 +57,7 @@
                 <onfocus>SetProperty(fentastic.charcoal.active,yes,Home)</onfocus>
 
                 <onunfocus>ClearProperty(fentastic.charcoal.active,Home)</onunfocus>
+                <onunfocus>ClearProperty(fentastic.charcoal.presentation,Home)</onunfocus>
             </control>
         </definition>
     </include>
